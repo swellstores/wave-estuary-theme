@@ -20,6 +20,6 @@ It is image-led, and it fits any kind of store with good pictures: large photogr
 
 **Edit it in Wave.** Click any section or line of text to change it, and move, hide or add sections. Or ask Wave's AI agent in plain words; when Estuary has no section for what you want, it writes one in its style. Grids, categories, menus and the blog read your Swell data, so new products appear on their own.
 
-**Free.** Estuary costs nothing to install, customize or publish.
+**Free.** Estuary costs nothing and is open source under the MIT license.
 
 **Good to know.** Estuary is built around photography, so it looks its best with good product photos and an image for each category (a category without one gets drawn artwork). Product cards don't show color dots, and there is no photo zoom, quick view or mega menu. Star ratings appear only with a reviews app installed.

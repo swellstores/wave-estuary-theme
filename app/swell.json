@@ -6,7 +6,7 @@
   "description": "An image-led storefront where large photographs carry every page",
   "support_email": "support@swell.is",
   "documentation_url": "https://developers.swell.is/app-guides/wave",
-  "repository_url": "https://github.com/swellstores/estuary-theme",
+  "repository_url": "https://github.com/swellstores/wave-estuary-theme",
   "preview_src": "assets/preview.png",
   "preview_mobile_src": "assets/preview-mobile.png",
   "theme": {
