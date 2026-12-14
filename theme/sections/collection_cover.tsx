@@ -10,8 +10,8 @@ export const schema = {
   icon: 'image',
   fields: [
     { id: 'collection', type: 'collection', label: 'Collection', default: 'current' },
-    { id: 'heading', type: 'text', label: 'Heading (when there is no collection)' },
-    { id: 'description', type: 'textarea', label: 'Text (when there is no collection)' },
+    { id: 'heading', type: 'text', label: 'Heading', help: 'Shown when the page has no collection.' },
+    { id: 'description', type: 'textarea', label: 'Text', help: 'Shown when the page has no collection.' },
     { id: 'height', type: 'select', label: 'Height with an image', options: ['tall', 'short'], default: 'tall' },
     { id: 'show_children', type: 'select', label: 'Subcategories', options: ['show', 'hide'], default: 'show' },
   ],
