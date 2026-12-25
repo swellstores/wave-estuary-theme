@@ -54,6 +54,10 @@ export const schema = {
 type Props = { t: Translate; site?: SiteInfo; blocks?: ReactElement[]; product?: ProductData | null; stage?: string };
 
 export const styles = `
+& .no-item{padding:var(--uk-section-sm) 0}
+& .no-item:not(:has([data-block]>*)){display:none}
+& .no-item [data-block]:empty{display:none}
+& .no-item .uk-container>div{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--uk-space-4);max-width:640px}
 & .ps{padding:0 0 var(--uk-section-md)}
 & .ps-stage{height:min(84svh,880px);border-radius:0}
 & .ps--medium .ps-stage{height:min(64svh,660px)}
@@ -86,7 +90,8 @@ export const styles = `
 export default function ProductStage(p: Props) {
   const { t } = p;
   const item = p.product && typeof p.product === 'object' ? p.product : null;
-  if (!item) return <>{p.blocks}</>;
+  // no product (none chosen, or a deleted one): the blocks that need none, within the page's width
+  if (!item) return p.blocks ? <section className="no-item"><Container><div>{p.blocks}</div></Container></section> : null;
   const own = p.site?.page.kind === 'product' && item.url === p.site.page.path;
   const main = item.selected?.image ?? item.image;
   const rest = (Array.isArray(item.images) ? item.images : []).filter((ph) => ph && ph.url && ph.url !== main?.url);

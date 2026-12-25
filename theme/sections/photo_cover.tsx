@@ -34,17 +34,18 @@ type Upload = Partial<ImageData> | null;
 type Props = Partial<Record<Words, string>> & { site?: SiteInfo; image?: Upload; image_phone?: Upload; stand_in?: ProductData | null };
 
 export const styles = `
-& .pc{display:grid;padding:0;background:var(--uk-color-tile);isolation:isolate}
+& .pc{display:grid;grid-template-columns:minmax(0,1fr);padding:0;background:var(--uk-color-tile);isolation:isolate}
 & .pc>*{grid-area:1/1}
 & .pc-shot{border-radius:0;min-height:max(560px,100svh)}
 & .pc[data-h=tall] .pc-shot{min-height:min(84svh,900px)}
-& .pc[data-h=wide] .pc-shot{min-height:0;aspect-ratio:21/9}
+& .pc[data-h=wide]{aspect-ratio:21/9}
+& .pc[data-h=wide] .pc-shot{min-height:0;aspect-ratio:auto}
 & .pc-shot>img,& .pc-shot>svg{position:absolute;inset:0}
 & .pc-shot--phone{display:none}
 & .pc-veil{z-index:1}
 & .pc-over{z-index:2;align-self:end;padding:calc(var(--uk-space-9) + 48px) 0 var(--uk-space-8);color:var(--uk-color-heading)}
 & .pc[data-at=middle] .pc-over{align-self:center;text-align:center}
-& .pc-lines{max-width:min(860px,100%)}
+& .pc-lines{max-width:min(860px,100%);overflow-wrap:break-word}
 & .pc[data-at=bottom_right] .pc-lines{margin-inline-start:auto;text-align:end}
 & .pc[data-at=middle] .pc-lines{margin-inline:auto}
 & .pc-kicker{margin:0 0 var(--uk-space-4);font-size:var(--uk-text-sm);letter-spacing:.18em;text-transform:uppercase}
@@ -57,13 +58,15 @@ export const styles = `
 & .pc[data-at=middle] .pc-do{justify-content:center}
 & .pc-also{color:inherit;font-size:var(--uk-text-sm);font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-underline-offset:8px;text-decoration-thickness:1px}
 & .pc-credit{display:flex;justify-content:space-between;gap:var(--uk-space-5);margin-top:var(--uk-space-7);padding-top:var(--uk-space-4);border-top:1px solid currentColor;font-size:var(--uk-text-xs);letter-spacing:.14em;text-transform:uppercase;opacity:.82}
+& .pc-credit>*{min-width:0;overflow-wrap:anywhere}
 & .pc-credit a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:no-preference){& .pc-shot>img{animation:drift 2.4s cubic-bezier(.2,.7,.2,1) both}}
 @keyframes drift{from{transform:scale(1.06)}}
 @media (max-width:900px){
 & .pc-shot{min-height:max(520px,88svh)}
 & .pc[data-h=tall] .pc-shot{min-height:min(76svh,680px)}
-& .pc[data-h=wide] .pc-shot{min-height:0;aspect-ratio:4/5}
+& .pc[data-h=wide]{aspect-ratio:4/5}
+& .pc[data-h=wide] .pc-shot{min-height:0}
 & .pc-shot--phone{display:grid}
 & .pc-shot--phone~.pc-shot--wide{display:none}
 & .pc-over{padding:var(--uk-space-9) 0 var(--uk-space-6)}

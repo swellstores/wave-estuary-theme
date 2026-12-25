@@ -4,7 +4,9 @@ import { CardRating, Container, Eyebrow, Heading, Icon, Image, pricesHiddenFor, 
 // A sideways reel of the store's products, photo first: tall frames running off the right edge of the screen, each with
 // its name, price and rating (only from a reviews app) under it, and a last frame that links to the rest. It scrolls by
 // touch, trackpad or keyboard (the reel takes focus) and snaps to each frame; no script. Products come from the store
-// (newest, best selling, a category, the page's related products or the cart's); nothing without any.
+// (newest, best selling, a category, the page's related products or the cart's); nothing without any. The scroll hint
+// shows only with more frames than fit (three large ones, four medium ones). On a background color of its own the
+// stars and sale prices take the text color, as the theme's pale ones may not read there.
 export const schema = {
   label: 'Photo reel',
   icon: 'gallery',
@@ -31,6 +33,7 @@ export const styles = `
 & .pr-head .uk-heading{margin:0}
 & .pr-text{margin:var(--uk-space-3) 0 0;max-width:40em;color:var(--uk-color-text-muted)}
 & .pr-hint{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:var(--uk-text-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--uk-color-text-muted)}
+& .pr:not(:has(.pr-frame:nth-child(4))) .pr-hint,& .pr--medium:not(:has(.pr-frame:nth-child(5))) .pr-hint{display:none}
 & .pr-reel{display:grid;grid-auto-flow:column;grid-auto-columns:var(--pr-w);gap:var(--uk-space-4);margin:0;padding:0 var(--uk-gutter) var(--uk-space-4);list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--uk-gutter);scrollbar-width:thin;scrollbar-color:var(--uk-color-line-strong) transparent}
 & .pr-reel:focus-visible{outline:2px solid var(--uk-color-accent);outline-offset:-2px}
 & .pr-frame{scroll-snap-align:start}
@@ -58,7 +61,7 @@ export default function PhotoReel(p: Props) {
   const hidden = pricesHiddenFor(p.site, t('product.sign_in_prices'), { label: t('product.prices_pending'), href: p.site?.theme_settings?.apply_page });
   const region = p.heading || t('photo.reel');
   return (
-    <section className="pr" style={{ ...sectionColours(p) }}>
+    <section className={p.frame_size === 'medium' ? 'pr pr--medium' : 'pr'} style={{ ...sectionColours(p), '--uk-color-highlight': p.background_colour ? 'var(--uk-color-ink)' : undefined, '--uk-color-sale': p.background_colour ? 'var(--uk-color-ink)' : undefined }}>
       {p.eyebrow || p.heading || p.text ? (
         <Container>
           <div className="pr-head">

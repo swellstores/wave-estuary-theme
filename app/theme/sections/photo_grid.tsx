@@ -145,7 +145,7 @@ export default function PhotoGrid(p: Props) {
     </ul>
   ) : null;
   return (
-    <section id={main ? anchor : undefined} className="pg" style={{ paddingTop: head || main ? undefined : 0, ...sectionColours(p) }}>
+    <section id={main ? anchor : undefined} className="pg" style={{ paddingTop: head || main ? undefined : 0, ...sectionColours(p), '--uk-color-highlight': p.background_colour ? 'var(--uk-color-ink)' : undefined, '--uk-color-sale': p.background_colour ? 'var(--uk-color-ink)' : undefined }}>
       {head || main ? (
         <Container>
           {head ? (
