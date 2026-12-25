@@ -58,7 +58,7 @@ export const styles = `
 & .pg-item--lead .pg-name{font-family:var(--uk-font-heading);font-size:var(--uk-heading-md);font-weight:500;line-height:1.1}
 & .pg-price{margin:0;font-size:var(--uk-text-sm);color:var(--uk-color-text-muted)}
 & .pg-words--over .pg-price{color:inherit;opacity:.9}
-& .pg-sold{margin-left:8px}
+& .pg-sold{margin-inline-start:8px}
 & .uk-card-rating{display:flex;flex-basis:100%;align-items:center;gap:6px;margin:2px 0 0;font-size:var(--uk-text-xs);color:var(--uk-color-text-muted);line-height:inherit}
 & .pg-words--over .uk-card-rating{color:inherit}
 & .uk-card-rating .uk-stars{gap:2px;color:var(--uk-color-highlight)}

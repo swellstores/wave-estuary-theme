@@ -83,7 +83,7 @@ export default function PhotoReel(p: Props) {
                 {p.heading ? <h3 className="pr-name">{x.name}</h3> : <h2 className="pr-name">{x.name}</h2>}
                 <p className="pr-price">
                   {hidden ? <span>{hidden.label}</span> : <Price price={x.price} compare={x.compare_at} labels={{ was: t('product.was'), now: t('product.now') }} />}
-                  {sold && t('product.sold_out') ? <span style={{ marginLeft: 8 }}>{t('product.sold_out')}</span> : null}
+                  {sold && t('product.sold_out') ? <span style={{ marginInlineStart: 8 }}>{t('product.sold_out')}</span> : null}
                 </p>
                 <CardRating rating={x.rating} label={(average, count) => t('product.rated', { average, count })} />
               </a>

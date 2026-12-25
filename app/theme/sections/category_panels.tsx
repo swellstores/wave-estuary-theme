@@ -36,7 +36,7 @@ export const styles = `
 & .cp-photo{position:absolute;inset:0;border-radius:0}
 & .cp-photo img{width:100%;height:100%;object-fit:cover}
 & .cp-words{position:absolute;left:0;right:0;bottom:0;padding:120px clamp(20px,3vw,40px) clamp(20px,3vw,40px);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--uk-color-bg) 82%,transparent))}
-& .cp--bands .cp-words{top:0;display:flex;flex-direction:column;justify-content:flex-end;max-width:none;background:linear-gradient(90deg,color-mix(in srgb,var(--uk-color-bg) 80%,transparent),transparent 70%)}
+& .cp--bands .cp-words{top:0;display:flex;flex-direction:column;justify-content:flex-end;max-width:none;background:linear-gradient(calc(90deg * var(--uk-dir, 1)),color-mix(in srgb,var(--uk-color-bg) 80%,transparent),transparent 70%)}
 & .cp-name{margin:0;font-family:var(--uk-font-heading);font-size:var(--uk-heading-lg);font-weight:500;line-height:1;letter-spacing:-.02em;color:inherit;overflow-wrap:break-word}
 & .cp-go{display:inline-block;margin-top:var(--uk-space-3);font-size:var(--uk-text-xs);font-weight:600;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:4px}
 @media (prefers-reduced-motion:no-preference){& .cp-photo img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}& .cp-panel:hover .cp-photo img,& .cp-panel:focus-visible .cp-photo img{transform:scale(1.04)}}
